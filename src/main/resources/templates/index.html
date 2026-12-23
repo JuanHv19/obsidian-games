@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main>
+
+<section class="hero-carousel">
+<div class="carousel slide" data-bs-interval="4200" data-bs-ride="carousel" id="genreCarousel">
+<div class="carousel-indicators" id="genreIndicators"><button data-bs-target="#genreCarousel" th:attr="data-bs-slide-to=${st.index},aria-label=${c.nombre}" th:classappend="${st.first ? 'active' : ''}" th:each="c, st : ${menuCategorias}" type="button"></button></div>
+<div class="carousel-inner" id="genreSlides"><div class="carousel-item" th:classappend="${st.first ? 'active' : ''}" th:each="c, st : ${menuCategorias}"><a class="genre-slide-link" th:href="@{/catalogo(categoria=${c.id})}"><div class="genre-slide"><img th:alt="${'Juegos de ' + c.nombre}" th:src="${c.banner}"/><div class="genre-cta"><span class="btn btn-og-primary" th:text="${'Ver juegos de ' + c.nombre}"></span></div></div></a></div></div>
+<button class="carousel-control-prev" data-bs-slide="prev" data-bs-target="#genreCarousel" type="button">
+<span aria-hidden="true" class="carousel-control-prev-icon"></span>
+<span class="visually-hidden">Anterior</span>
+</button>
+<button class="carousel-control-next" data-bs-slide="next" data-bs-target="#genreCarousel" type="button">
+<span aria-hidden="true" class="carousel-control-next-icon"></span>
+<span class="visually-hidden">Siguiente</span>
+</button>
+</div>
+</section>
+
+<nav aria-label="Catálogo por género" class="genre-menu-bar">
+<div class="container"><div class="genre-menu" id="genreMenu"><a class="genre-menu-item" th:each="c : ${menuCategorias}" th:href="@{/catalogo(categoria=${c.id})}"><i class="bi bi-controller fs-4" th:style="${'color:' + c.color}"></i><span th:text="${c.nombre}"></span></a></div></div>
+</nav>
+
+<section class="trust-bar">
+<div class="container">
+<div class="row g-3">
+<div class="col-6 col-md-3">
+<div class="trust-item"><i class="bi bi-truck"></i>
+<div><strong>Envíos a todo el Perú</strong><span>Lima 24-48h · Provincia 2-5 días</span></div>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="trust-item"><i class="bi bi-patch-check-fill"></i>
+<div><strong>Códigos originales</strong><span>Licencias 100% legales</span></div>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="trust-item"><i class="bi bi-credit-card-2-front-fill"></i>
+<div><strong>Yape y tarjetas</strong><span>Débito y crédito</span></div>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="trust-item"><i class="bi bi-headset"></i>
+<div><strong>Soporte por WhatsApp</strong><span>Lun a sáb, 10am – 8pm</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="destacados">
+<div class="container">
+<div class="mb-4">
+<span class="section-eyebrow"><i class="bi bi-stars"></i> Recién llegados</span>
+<h2 class="section-title">Lo más jugado esta semana</h2>
+<p class="section-lead">Una selección de nuestros títulos más pedidos en cada género.</p>
+</div>
+<div class="row g-3" id="featuredGrid"><th:block th:each="p : ${destacados}"><div th:replace="~{fragments/producto :: tarjeta(${p})}"></div></th:block></div>
+<div class="text-center mt-4">
+<a class="btn btn-og-outline btn-lg" href="/catalogo"><i class="bi bi-grid-3x3-gap-fill"></i> Ver catálogo completo</a>
+</div>
+</div>
+</section>
+
+<section class="section section-alt">
+<div class="container">
+<div class="row g-5 align-items-center">
+<div class="col-lg-6">
+<span class="section-eyebrow"><i class="bi bi-joystick"></i> La diferencia</span>
+<h2 class="section-title">No somos una tienda cualquiera</h2>
+<p class="section-lead">Elegimos cada título pensando en la comunidad gamer peruana: variedad real de géneros, precios claros y soporte humano.</p>
+<div class="mt-4">
+<div class="why-item">
+<div class="why-num">01</div>
+<div><h3 class="h6 text-white mb-1">Catálogo curado por género</h3><p class="text-muted-og mb-0">Acción, aventura, terror, deportes, estrategia y RPG, organizados para encontrar rápido lo que buscas.</p></div>
+</div>
+<div class="why-item">
+<div class="why-num">02</div>
+<div><h3 class="h6 text-white mb-1">Precios en soles, sin sorpresas</h3><p class="text-muted-og mb-0">El precio que ves es el que pagas; el envío se calcula antes de confirmar el pedido.</p></div>
+</div>
+<div class="why-item">
+<div class="why-num">03</div>
+<div><h3 class="h6 text-white mb-1">Atención cercana</h3><p class="text-muted-og mb-0">Resolvemos dudas sobre requisitos, plataformas y entregas antes de que compres.</p></div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="row g-3">
+<div class="col-6"><div class="card-og p-4 stat-box"><b th:text="${totalProductos}">+1,200</b><span>juegos en catálogo</span></div></div>
+<div class="col-6"><div class="card-og p-4 stat-box"><b th:text="${menuCategorias.size()}">6</b><span>géneros disponibles</span></div></div>
+<div class="col-6"><div class="card-og p-4 stat-box"><b>24</b><span>regiones con envío</span></div></div>
+<div class="col-6"><div class="card-og p-4 stat-box"><b>4.6</b><span>calificación promedio</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="cta-box d-flex flex-wrap justify-content-between align-items-center gap-3">
+<div>
+<h2 class="section-title mb-2">¿Listo para tu próxima partida?</h2>
+<p class="section-lead mb-0">Revisa el catálogo completo o escríbenos por WhatsApp si buscas un título específico.</p>
+</div>
+<div class="d-flex gap-2 flex-wrap">
+<a class="btn btn-og-primary btn-lg" href="/catalogo"><i class="bi bi-grid-3x3-gap-fill"></i> Ver catálogo</a>
+<a class="btn btn-og-outline btn-lg" href="https://wa.me/51900000000" rel="noopener" target="_blank"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: modal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body></html>

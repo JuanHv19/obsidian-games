@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head th:replace="~{fragments/layout :: head('Pedidos')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main><section class="section"><div class="container"><span class="section-eyebrow" th:text="${esAdmin ? 'Administración' : 'Mi cuenta'}"></span><h1 class="section-title" th:text="${esAdmin ? 'Pedidos de la tienda' : 'Mis pedidos'}"></h1><th:block th:if="${esAdmin}"><div th:replace="~{fragments/layout :: adminMenu}"></div></th:block><div th:if="${pedidos.isEmpty()}" class="empty-state card-og"><i class="bi bi-receipt fs-1"></i><p class="mt-3">Aún no hay pedidos registrados.</p><a href="/catalogo" class="btn btn-og-primary">Explorar juegos</a></div><div class="table-responsive card-og" th:unless="${pedidos.isEmpty()}"><table class="table table-og mb-0"><thead><tr><th>Pedido</th><th th:if="${esAdmin}">Comprador</th><th>Fecha</th><th>Método de pago</th><th>Total</th><th>Detalle</th></tr></thead><tbody><tr th:each="p : ${pedidos}"><td th:text="${p.codigo}"></td><td th:if="${esAdmin}" th:text="${p.usuario.nombre}"></td><td th:text="${#temporals.format(p.fecha, 'dd/MM/yyyy HH:mm')}"></td><td class="text-capitalize" th:text="${p.metodoPago}"></td><td th:text="${'S/ ' + #numbers.formatDecimal(p.total,1,2)}"></td><td><a class="btn btn-og-outline btn-sm" th:href="@{/pedidos/{id}(id=${p.id})}">Ver recibo</a></td></tr></tbody></table></div></div></section></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: modal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body></html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head th:replace="~{fragments/layout :: head('Cultura gamer')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main><div class="container"><span class="section-eyebrow">Más allá de la partida</span><h1 class="section-title">Cultura gamer</h1>
+<p class="section-lead">Un espacio para conocer y disfrutar los videojuegos.</p>
+<div class="row g-3 mt-3">
+<div class="col-md-4"><article class="card-og p-4 h-100"><h2 class="h4">Historias que se juegan</h2><p class="text-muted-og">Los videojuegos combinan música, ilustración y narrativa. En una aventura, tus decisiones pueden formar parte de la historia: no solo la observas, también participas.</p></article></div>
+<div class="col-md-4"><article class="card-og p-4 h-100"><h2 class="h4">Una comunidad con respeto</h2><p class="text-muted-og">Compartir una partida también es aprender a colaborar. Ayuda a los principiantes, respeta a tus compañeros y evita difundir datos personales en los chats.</p></article></div>
+<div class="col-md-4"><article class="card-og p-4 h-100"><h2 class="h4">Antes de elegir un juego</h2><p class="text-muted-og">Revisa la plataforma, los requisitos del equipo, el idioma y la clasificación por edades. Hablar sobre el contenido ayuda a elegir una experiencia adecuada para cada persona.</p></article></div>
+</div></div></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: modal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body></html>

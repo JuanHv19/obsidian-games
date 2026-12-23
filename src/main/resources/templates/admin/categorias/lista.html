@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head th:replace="~{fragments/layout :: head('Categorías')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main><section class="section"><div class="container"><span class="section-eyebrow">Administración</span><h1 class="section-title">Categorías</h1><div th:replace="~{fragments/layout :: adminMenu}"></div><div th:replace="~{fragments/layout :: mensajes}"></div><div class="d-flex flex-wrap justify-content-between gap-3 align-items-center mb-4"><p class="text-muted-og mb-0">Organiza los juegos por género.</p><a class="btn btn-og-primary" href="/admin/categorias/nuevo"><i class="bi bi-plus-lg"></i> Nueva categoría</a></div><div class="table-responsive card-og"><table class="table table-og mb-0"><thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Color</th><th>Acciones</th></tr></thead><tbody><tr th:each="c : ${categorias}"><td th:text="${c.id}"></td><td th:text="${c.nombre}"></td><td th:text="${c.descripcion}"></td><td><span class="color-dot" th:style="${'background:' + c.color}"></span></td><td><div class="d-flex gap-2"><a class="btn btn-og-outline btn-sm" th:href="@{/admin/categorias/{id}/editar(id=${c.id})}">Editar</a><form th:action="@{/admin/categorias/{id}/eliminar(id=${c.id})}" method="post" data-confirm="¿Eliminar esta categoría?"><button class="btn btn-outline-danger btn-sm" type="submit">Eliminar</button></form></div></td></tr><tr th:if="${categorias.isEmpty()}"><td colspan="5" class="text-center py-4">Aún no hay categorías. Crea la primera para agregar juegos.</td></tr></tbody></table></div></div></section></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: modal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body></html>

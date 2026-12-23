@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head th:replace="~{fragments/layout :: head('Nuestros proveedores')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main><div class="container"><span class="section-eyebrow">Conoce la tienda</span><h1 class="section-title">Nuestros proveedores</h1>
+<p class="section-lead">Trabajamos con distintas categorías de proveedores para organizar nuestro catálogo.</p>
+<p class="form-text">Los nombres de esta sección son ejemplos ficticios del proyecto académico.</p><div class="row g-3 mt-3" id="supplierList"><div class="col-md-4"><article class="card-og p-4 h-100"><i class="bi bi-box-seam fs-2 text-accent"></i><h2 class="h4 mt-3">Andes Gaming</h2><p class="text-muted-og">Distribución de videojuegos para consolas.</p></article></div><div class="col-md-4"><article class="card-og p-4 h-100"><i class="bi bi-box-seam fs-2 text-accent"></i><h2 class="h4 mt-3">Pixel Perú</h2><p class="text-muted-og">Catálogo de juegos para PC y novedades.</p></article></div><div class="col-md-4"><article class="card-og p-4 h-100"><i class="bi bi-box-seam fs-2 text-accent"></i><h2 class="h4 mt-3">Mundo Play</h2><p class="text-muted-og">Variedad de títulos de aventura, deportes y RPG.</p></article></div></div></div></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: modal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body></html>

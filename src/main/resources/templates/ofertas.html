@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head th:replace="~{fragments/layout :: head('Ofertas')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main><section class="section"><div class="container"><span class="section-eyebrow">Juega más, paga menos</span><h1 class="section-title">Ofertas de la tienda</h1><p class="section-lead">Precios especiales para tu siguiente aventura.</p><div class="row g-3"><th:block th:each="p : ${productos}"><div th:replace="~{fragments/producto :: tarjeta(${p})}"></div></th:block></div><div class="empty-state card-og" th:if="${productos.isEmpty()}">Por ahora no hay ofertas disponibles. <a href="/catalogo">Explorar catálogo</a></div></div></section></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: modal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body></html>

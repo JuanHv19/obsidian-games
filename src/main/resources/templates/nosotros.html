@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head th:replace="~{fragments/layout :: head('Sobre nosotros')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main>
+
+<section class="section pb-2">
+<div class="container">
+<div class="row g-5 align-items-center">
+<div class="col-lg-6">
+<span class="section-eyebrow"><i class="bi bi-controller"></i> Quiénes somos</span>
+<h1 class="section-title">Gamers vendiéndole a gamers</h1>
+<p class="section-lead">Obsidian Games Perú nació como un proyecto universitario con una idea simple: ordenar una tienda de videojuegos por género, para que cualquiera encuentre lo suyo sin perderse en catálogos gigantes.</p>
+</div>
+<div class="col-lg-6">
+<div class="row g-3">
+<div class="col-6"><div class="card-og p-4 stat-box"><b th:text="${totalCategorias}">6</b><span>géneros trabajados</span></div></div>
+<div class="col-6"><div class="card-og p-4 stat-box"><b th:text="${totalProductos}">14</b><span>juegos en catálogo</span></div></div>
+<div class="col-6"><div class="card-og p-4 stat-box"><b>5</b><span>integrantes en el equipo</span></div></div>
+<div class="col-6"><div class="card-og p-4 stat-box"><b>100%</b><span>Bootstrap 5</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section section-alt">
+<div class="container">
+<div class="row g-4">
+<div class="col-md-4">
+<div class="card-og p-4 h-100">
+<i class="bi bi-bullseye text-accent fs-3 mb-2"></i>
+<h3 class="h5 text-white">Misión</h3>
+<p class="text-muted-og mb-0">Ofrecer un catálogo variado de videojuegos organizado por género, con información clara y un proceso de compra simple.</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card-og p-4 h-100">
+<i class="bi bi-eye-fill text-accent fs-3 mb-2"></i>
+<h3 class="h5 text-white">Visión</h3>
+<p class="text-muted-og mb-0">Ser un punto de referencia para estudiantes y gamers peruanos que buscan una tienda especializada y confiable.</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card-og p-4 h-100">
+<i class="bi bi-heart-fill text-accent fs-3 mb-2"></i>
+<h3 class="h5 text-white">Valores</h3>
+<p class="text-muted-og mb-0">Transparencia en precios y entregas, atención cercana y respeto por la comunidad gamer.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="mb-4">
+<span class="section-eyebrow"><i class="bi bi-people-fill"></i> Nuestro equipo</span>
+<h2 class="section-title">El grupo detrás del proyecto</h2>
+</div>
+<div class="row g-4">
+<div class="col-md-4">
+<div class="team-card">
+<h5>Home &amp; Navegación</h5>
+</div>
+</div>
+<div class="col-md-4">
+<div class="team-card">
+<h5>Catálogo &amp; Filtros</h5>
+</div>
+</div>
+<div class="col-md-4">
+<div class="team-card">
+<h5>Carrito &amp; Checkout</h5>
+</div>
+</div>
+<div class="col-md-4">
+<div class="team-card">
+<h5>Diseño Visual / UI</h5>
+</div>
+</div>
+<div class="col-md-4">
+<div class="team-card">
+<h5>Contenido, FAQ / Nosotros &amp; Integración</h5>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: modal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body></html>

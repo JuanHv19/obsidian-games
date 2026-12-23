@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head th:replace="~{fragments/layout :: head('Preguntas frecuentes')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main>
+
+<section class="section pb-2">
+<div class="container">
+<span class="section-eyebrow"><i class="bi bi-question-circle-fill"></i> Dudas frecuentes</span>
+<h1 class="section-title mb-3">Preguntas antes de comprar</h1>
+<p class="section-lead">Si tienes otra duda, escríbenos por WhatsApp y te respondemos directo.</p>
+</div>
+</section>
+
+<section class="section pt-2">
+<div class="container">
+<div class="accordion accordion-og" id="faqAccordion" style="max-width:800px">
+<div class="accordion-item">
+<h2 class="accordion-header">
+<button class="accordion-button" data-bs-target="#faq1" data-bs-toggle="collapse" type="button">
+            ¿Los juegos son originales?
+          </button>
+</h2>
+<div class="accordion-collapse collapse show" data-bs-parent="#faqAccordion" id="faq1">
+<div class="accordion-body">Sí. Todos nuestros títulos son copias o códigos con licencia oficial, sin excepción. No vendemos copias piratas ni réplicas.</div>
+</div>
+</div>
+<div class="accordion-item">
+<h2 class="accordion-header">
+<button class="accordion-button collapsed" data-bs-target="#faq2" data-bs-toggle="collapse" type="button">
+            ¿Hacen envíos a todo el Perú?
+          </button>
+</h2>
+<div class="accordion-collapse collapse" data-bs-parent="#faqAccordion" id="faq2">
+<div class="accordion-body">Sí. En Lima Metropolitana el envío toma entre 24 y 48 horas hábiles. A provincias llega mediante agencia de transporte en 2 a 5 días hábiles, según el destino.</div>
+</div>
+</div>
+<div class="accordion-item">
+<h2 class="accordion-header">
+<button class="accordion-button collapsed" data-bs-target="#faq3" data-bs-toggle="collapse" type="button">
+            ¿Qué métodos de pago aceptan?
+          </button>
+</h2>
+<div class="accordion-collapse collapse" data-bs-parent="#faqAccordion" id="faq3">
+<div class="accordion-body">Puedes elegir Yape, tarjeta de débito o tarjeta de crédito al confirmar tu pedido. Esta demostración registra el método elegido sin solicitar datos de tarjeta ni realizar cobros.</div>
+</div>
+</div>
+<div class="accordion-item">
+<h2 class="accordion-header">
+<button class="accordion-button collapsed" data-bs-target="#faq4" data-bs-toggle="collapse" type="button">
+            ¿Puedo cambiar o devolver un juego?
+          </button>
+</h2>
+<div class="accordion-collapse collapse" data-bs-parent="#faqAccordion" id="faq4">
+<div class="accordion-body">Sí, dentro de los 7 días posteriores a la entrega si el producto llegó dañado o no corresponde a lo pedido, siempre que esté sin abrir o sin uso.</div>
+</div>
+</div>
+<div class="accordion-item">
+<h2 class="accordion-header">
+<button class="accordion-button collapsed" data-bs-target="#faq5" data-bs-toggle="collapse" type="button">
+            ¿Cómo elijo el género que busco?
+          </button>
+</h2>
+<div class="accordion-collapse collapse" data-bs-parent="#faqAccordion" id="faq5">
+<div class="accordion-body">Puedes usar el carrusel de la portada, el menú horizontal debajo del carrusel, o los filtros dentro del catálogo (Acción, Aventura, Terror, Deportes, Estrategia y RPG).</div>
+</div>
+</div>
+<div class="accordion-item">
+<h2 class="accordion-header">
+<button class="accordion-button collapsed" data-bs-target="#faq6" data-bs-toggle="collapse" type="button">
+            ¿El envío tiene costo?
+          </button>
+</h2>
+<div class="accordion-collapse collapse" data-bs-parent="#faqAccordion" id="faq6">
+<div class="accordion-body">El envío a Lima y Callao cuesta S/ 10 y a provincia S/ 15. Es gratuito en compras desde S/ 150. El total se actualiza al seleccionar tu zona de entrega.</div>
+</div>
+</div>
+<div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-target="#faq7" data-bs-toggle="collapse" type="button">¿Necesito una cuenta para comprar?</button></h2><div class="accordion-collapse collapse" data-bs-parent="#faqAccordion" id="faq7"><div class="accordion-body">Puedes explorar y armar tu carrito como invitado. Para confirmar el pedido debes <a href="/login">iniciar sesión</a> o <a href="/registro">crear una cuenta</a>. Luego podrás consultar tus recibos en Mis pedidos.</div></div></div>
+</div>
+</div>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: modal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body></html>

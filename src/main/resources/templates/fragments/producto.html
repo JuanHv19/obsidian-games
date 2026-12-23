@@ -1,0 +1,10 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><body>
+<div th:fragment="tarjeta(p)" class="col-6 col-md-4 col-lg-3"><article class="game-card">
+<button type="button" class="cover-wrap" data-description aria-expanded="false" th:attr="aria-label=${'Descripción de ' + p.nombre},aria-controls=${'desc-' + p.id}">
+<span class="genre-chip" th:style="${'background:' + p.categoria.color}" th:text="${p.categoria.nombre}"></span><span class="plat-chip" th:text="${p.plataforma}"></span>
+<img th:src="${p.imagen}" th:alt="${'Portada de ' + p.nombre}" loading="lazy">
+<span class="game-description" th:id="${'desc-' + p.id}"><strong>Acerca del juego</strong><span th:text="${p.descripcion}"></span></span></button>
+<div class="card-body"><h3 class="game-title" th:text="${p.nombre}"></h3><div class="game-meta"><i class="bi bi-star-fill"></i> <span th:text="${p.valoracion}"></span> · <span th:text="${p.categoria.nombre}"></span></div>
+<div class="price-row"><div class="price"><del class="old-price" th:if="${p.oferta}" th:text="${'S/ ' + #numbers.formatDecimal(p.precioAnterior,1,2)}"></del><span th:text="${'S/ ' + #numbers.formatDecimal(p.precio,1,2)}"></span><small th:text="${p.stock > 0 ? p.stock + ' disponibles' : 'Agotado'}"></small></div>
+<button type="button" class="btn btn-og-primary btn-icon-square" data-bs-toggle="modal" data-bs-target="#productModal" th:disabled="${p.stock == 0}" th:attr="data-product-id=${p.id},data-title=${p.nombre},data-image=${p.imagen},data-price=${p.precio},data-stock=${p.stock},aria-label=${'Agregar ' + p.nombre + ' al carrito'}"><i class="bi bi-cart-plus-fill"></i></button></div></div></article></div>
+</body></html>

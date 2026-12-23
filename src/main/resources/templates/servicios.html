@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head th:replace="~{fragments/layout :: head('Servicios')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main><div class="container"><span class="section-eyebrow">Te acompañamos</span><h1 class="section-title">Nuestros servicios</h1>
+<div class="row g-3 mt-3">
+<div class="col-md-4"><section class="card-og p-4 h-100"><i class="bi bi-controller fs-2 text-accent"></i><h2 class="h4 mt-3">Orientación al comprar</h2><p class="text-muted-og">Consulta el género, la plataforma y la descripción de cada juego antes de elegirlo.</p><a href="/faq">Resolver mis dudas</a></section></div>
+<div class="col-md-4"><section class="card-og p-4 h-100"><i class="bi bi-truck fs-2 text-accent"></i><h2 class="h4 mt-3">Entrega a domicilio</h2><p class="text-muted-og">Lima y Callao: S/ 10. Provincia: S/ 15. Envío gratis desde S/ 150. Puedes escribir o cambiar tu dirección antes de finalizar.</p></section></div>
+<div class="col-md-4"><section class="card-og p-4 h-100"><i class="bi bi-credit-card fs-2 text-accent"></i><h2 class="h4 mt-3">Opciones de pago</h2><p class="text-muted-og">Elige Yape, tarjeta de débito o tarjeta de crédito en una sola pantalla de compra.</p></section></div>
+</div></div></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: modal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body></html>

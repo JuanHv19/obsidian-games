@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head th:replace="~{fragments/layout :: head('Catálogo')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main><section class="section catalog-header"><div class="container"><span class="section-eyebrow">Tu próxima partida</span><h1 class="section-title">Catálogo de videojuegos</h1><p class="section-lead">Explora nuestros géneros y encuentra tu próximo juego favorito.</p>
+<form action="/catalogo" method="get" class="catalog-toolbar card-og p-3 my-4"><div class="row g-3 align-items-end"><div class="col-md-6"><label for="q" class="form-label">Buscar juego</label><input class="form-control" type="search" id="q" name="q" th:value="${q}" placeholder="Nombre del videojuego" maxlength="100"></div><div class="col-md-4"><label for="categoria" class="form-label">Género</label><select class="form-select" name="categoria" id="categoria"><option value="">Todos los géneros</option><option th:each="c : ${menuCategorias}" th:value="${c.id}" th:text="${c.nombre}" th:selected="${c.id == categoriaSeleccionada}"></option></select></div><div class="col-md-2"><button class="btn btn-og-primary w-100" type="submit"><i class="bi bi-search"></i> Buscar</button></div></div></form>
+<div class="filter-bar mb-4"><a class="filter-chip" href="/catalogo">Todos</a><a th:each="c : ${menuCategorias}" class="filter-chip" th:classappend="${c.id == categoriaSeleccionada ? 'active' : ''}" th:href="@{/catalogo(categoria=${c.id},q=${q})}" th:text="${c.nombre}"></a></div>
+<p class="text-muted-og small" th:text="${productos.size() + ' juegos encontrados'}"></p><div class="row g-3" id="catalogContainer"><th:block th:each="p : ${productos}"><div th:replace="~{fragments/producto :: tarjeta(${p})}"></div></th:block></div>
+<div th:if="${productos.isEmpty()}" class="empty-state card-og"><i class="bi bi-search fs-1"></i><h2 class="h4 mt-3">No encontramos juegos</h2><p>Prueba con otro nombre o género.</p><a href="/catalogo" class="btn btn-og-outline">Ver todos</a></div></div></section></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: modal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body></html>

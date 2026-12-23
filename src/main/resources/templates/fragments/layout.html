@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${titulo + ' | Obsidian Games Perú'}"></title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="/vendor/icons/bootstrap-icons.css">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/style.css">
+<meta name="_csrf" th:content="${_csrf.token}"><meta name="_csrf_header" th:content="${_csrf.headerName}">
+</head>
+<body>
+<nav th:fragment="nav" class="navbar navbar-expand-xl navbar-og" aria-label="Menú principal" data-bs-theme="dark">
+<div class="container">
+<a class="navbar-brand" href="/"><span class="brand-mark"><i class="bi bi-controller"></i></span>OBSIDIAN <b>GAMES</b></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-label="Abrir menú" aria-controls="navMain" aria-expanded="false"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navMain">
+<ul class="navbar-nav mx-auto">
+<li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="/catalogo" data-bs-toggle="dropdown" role="button" aria-expanded="false">Catálogo</a>
+<ul class="dropdown-menu"><li><a class="dropdown-item" href="/catalogo">Todos los juegos</a></li><li><hr class="dropdown-divider"></li>
+<li th:each="c : ${menuCategorias}"><a class="dropdown-item" th:href="@{/catalogo(categoria=${c.id})}" th:text="${c.nombre}"></a></li></ul></li>
+<li class="nav-item"><a class="nav-link" href="/ofertas">Ofertas</a></li>
+<li class="nav-item"><a class="nav-link" href="/nosotros">Nosotros</a></li>
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" role="button" aria-expanded="false">Información</a>
+<ul class="dropdown-menu"><li><a class="dropdown-item" href="/servicios">Servicios</a></li><li><a class="dropdown-item" href="/proveedores">Nuestros proveedores</a></li><li><a class="dropdown-item" href="/cultura">Cultura gamer</a></li><li><a class="dropdown-item" href="/faq">Preguntas frecuentes</a></li></ul></li>
+</ul>
+<div class="nav-actions d-flex align-items-center gap-2 py-2">
+<a href="/carrito" class="nav-cart-btn" aria-label="Ver carrito"><i class="bi bi-cart3"></i><span class="nav-cart-badge" th:if="${carritoCantidad > 0}" th:text="${carritoCantidad}"></span></a>
+<a th:if="${usuarioActual == null}" class="btn btn-og-outline btn-sm" href="/login">Iniciar sesión</a>
+<div th:if="${usuarioActual != null}" class="dropdown">
+<button class="btn btn-og-outline btn-sm dropdown-toggle account-button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-person-circle"></i> <span th:text="${usuarioActual.nombre}"></span></button>
+<ul class="dropdown-menu dropdown-menu-end">
+<li><span class="dropdown-item-text small text-muted-og" th:text="${usuarioActual.correo}"></span></li>
+<li th:if="${usuarioActual.rol.name() == 'ADMIN'}"><a class="dropdown-item" href="/admin">Panel de administrador</a></li>
+<li th:if="${usuarioActual.rol.name() == 'CLIENTE'}"><a class="dropdown-item" href="/mis-pedidos">Mis pedidos</a></li>
+<li><hr class="dropdown-divider"></li><li><form th:action="@{/logout}" method="post"><button class="dropdown-item" type="submit">Cerrar sesión</button></form></li>
+</ul></div></div></div></div></nav>
+<div th:fragment="mensajes" class="mb-3">
+<div th:if="${exito}" class="alert alert-success" role="status" th:text="${exito}"></div>
+<div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+</div>
+<div th:fragment="adminMenu" class="admin-menu d-flex flex-wrap gap-2 mb-4">
+<a class="btn btn-og-outline" href="/admin"><i class="bi bi-speedometer2"></i> Resumen</a>
+<a class="btn btn-og-outline" href="/admin/productos"><i class="bi bi-controller"></i> Juegos</a>
+<a class="btn btn-og-outline" href="/admin/categorias"><i class="bi bi-grid"></i> Categorías</a>
+<a class="btn btn-og-outline" href="/admin/pedidos"><i class="bi bi-receipt"></i> Pedidos</a>
+<a class="btn btn-og-outline ms-md-auto" href="/catalogo">Ver tienda <i class="bi bi-arrow-up-right"></i></a></div>
+<footer th:fragment="footer" class="footer-og"><div class="container">
+<div class="row g-4"><div class="col-lg-4"><a class="navbar-brand text-white" href="/"><i class="bi bi-controller text-accent"></i> OBSIDIAN <b class="text-accent">GAMES</b></a><p class="text-muted-og mt-3">Tienda peruana de videojuegos físicos y digitales de todos los géneros.</p></div>
+<div class="col-6 col-lg-2"><h6>Tienda</h6><ul class="list-unstyled"><li><a href="/catalogo">Catálogo</a></li><li><a href="/ofertas">Ofertas</a></li><li><a href="/carrito">Carrito</a></li></ul></div>
+<div class="col-6 col-lg-2"><h6>Géneros</h6><ul class="list-unstyled"><li th:each="c, estado : ${menuCategorias}" th:if="${estado.index < 4}"><a th:href="@{/catalogo(categoria=${c.id})}" th:text="${c.nombre}"></a></li></ul></div>
+<div class="col-6 col-lg-2"><h6>Ayuda</h6><ul class="list-unstyled"><li><a href="/faq">Preguntas frecuentes</a></li><li><a href="/nosotros">Sobre nosotros</a></li><li><a href="/login">Mi cuenta</a></li></ul></div>
+<div class="col-6 col-lg-2"><h6>Contacto</h6><p class="text-muted-og small">Lima, Perú<br>hola@obsidiangames.pe</p></div></div>
+<div class="footer-bottom">© <span th:text="${anio}"></span> Obsidian Games Perú</div></div></footer>
+<div th:fragment="modal" class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content added-modal">
+<div class="modal-header"><h2 class="h5 modal-title" id="productModalLabel">Agregar al carrito</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+<form th:action="@{/carrito/agregar}" method="post"><div class="modal-body d-flex gap-3">
+<img id="pmCover" class="cover-thumb" alt="Portada del juego"><div class="flex-grow-1"><h3 class="h5 text-white" id="pmTitle"></h3><p class="text-accent" id="pmPrice"></p>
+<input type="hidden" name="productoId" id="pmId"><label class="form-label" for="pmQty">Cantidad</label><input class="form-control" style="max-width:100px" type="number" name="cantidad" id="pmQty" value="1" min="1" max="9" required></div></div>
+<div class="modal-footer"><button type="button" class="btn btn-og-outline" data-bs-dismiss="modal">Seguir viendo</button><button type="submit" class="btn btn-og-primary">Agregar al carrito</button></div></form></div></div></div>
+<div th:fragment="scripts"><script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script><script src="/js/app.js"></script></div>
+</body></html>

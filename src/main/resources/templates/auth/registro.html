@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head th:replace="~{fragments/layout :: head('Crear cuenta')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main><section class="section"><div class="container"><div class="card-og p-4 p-md-5 mx-auto" style="max-width:640px"><span class="section-eyebrow">Únete a Obsidian</span><h1 class="section-title">Crear cuenta</h1><p class="text-muted-og">Guarda tus pedidos y prepárate para la próxima partida.</p><form th:action="@{/registro}" th:object="${registro}" method="post" novalidate>
+<div class="mb-3"><label class="form-label" for="nombre">Nombre completo</label><input class="form-control" th:field="*{nombre}" th:errorclass="is-invalid" autocomplete="name" maxlength="80"><div class="invalid-feedback" th:errors="*{nombre}"></div></div>
+<div class="mb-3"><label class="form-label" for="correo">Correo electrónico</label><input class="form-control" type="email" th:field="*{correo}" th:errorclass="is-invalid" autocomplete="email" maxlength="120"><div class="invalid-feedback" th:errors="*{correo}"></div></div>
+<div class="mb-3"><label class="form-label" for="clave">Contraseña</label><input class="form-control" type="password" id="clave" name="clave" th:errorclass="is-invalid" autocomplete="new-password" maxlength="60"><div class="form-text">Entre 8 y 60 caracteres.</div><div class="invalid-feedback" th:errors="*{clave}"></div></div>
+<div class="mb-4"><label class="form-label" for="confirmarClave">Confirmar contraseña</label><input class="form-control" type="password" id="confirmarClave" name="confirmarClave" autocomplete="new-password" maxlength="60"><div class="text-danger small" th:errors="*{confirmarClave}"></div><div class="text-danger small" th:errors="*{clavesIguales}"></div></div>
+<button class="btn btn-og-primary w-100" type="submit">Crear mi cuenta</button></form><p class="text-muted-og mt-4 mb-0">¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></p></div></div></section></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: modal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body></html>
